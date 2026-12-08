@@ -93,25 +93,120 @@
  .memory-universe .memory-open .memory-caption strong{font-size:.49rem!important}
 }
 /* Romantic text globe */
-.love-globe-wrap{position:absolute;left:50%;top:48%;width:300px;height:285px;transform:translate(-50%,-50%);perspective:850px;z-index:3;pointer-events:none}
-.love-globe{position:absolute;left:50%;top:50%;width:1px;height:1px;transform-style:preserve-3d;animation:loveGlobeRotate 34s linear infinite}
-.love-globe:before{content:"";position:absolute;width:210px;height:210px;left:-105px;top:-105px;border:1px solid #9be0ff35;border-radius:50%;box-shadow:inset 0 0 45px #62bfff17,0 0 45px #63bfff25;background:radial-gradient(circle at 34% 28%,#a7e2ff26,transparent 45%,#151f5d19 72%);transform:translateZ(-4px)}
-.love-word{position:absolute;left:0;top:0;white-space:nowrap;color:#f4e4ff;font:700 9px/1 Nunito,sans-serif;letter-spacing:.035em;text-shadow:0 0 8px #8bd8ff,0 0 16px #d69cff;backface-visibility:visible;opacity:.9;transform-style:preserve-3d}
+.love-globe-wrap{position:absolute;left:50%;top:47%;width:min(100%,520px);height:430px;transform:translate(-50%,-50%);perspective:1100px;z-index:4;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.love-globe-wrap:active{cursor:grabbing}
+.love-globe-wrap:before,.love-globe-wrap:after{content:"";position:absolute;left:50%;top:49%;border:1px solid #9cddff42;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-21deg);filter:drop-shadow(0 0 8px #7bcfff44)}
+.love-globe-wrap:before{width:450px;height:185px}
+.love-globe-wrap:after{width:390px;height:150px;transform:translate(-50%,-50%) rotate(34deg);border-color:#ffbfe15c}
+.love-globe{position:absolute;left:50%;top:46%;width:1px;height:1px;transform-style:preserve-3d;will-change:transform}
+.love-globe:before{content:"";position:absolute;width:340px;height:340px;left:-170px;top:-170px;border:1px solid #a6e4ff66;border-radius:50%;box-shadow:inset 0 0 75px #62bfff26,0 0 75px #63bfff49,0 0 145px #7f89ff20;background:radial-gradient(circle at 34% 28%,#a7e2ff40,transparent 45%,#151f5d32 72%);transform:translateZ(-4px)}
+.love-globe:after{content:"";position:absolute;left:-178px;top:-178px;width:356px;height:356px;border-radius:50%;border:1px dashed #e3d0ff36;transform:translateZ(-8px);box-shadow:0 0 30px #83ceff17}
+.love-word{position:absolute;left:0;top:0;white-space:nowrap;color:#f4e4ff;font:700 10px/1 Nunito,sans-serif;letter-spacing:.045em;text-shadow:0 0 8px #8bd8ff,0 0 16px #d69cff;backface-visibility:visible;transform-style:preserve-3d;pointer-events:none}
 .love-word:nth-child(3n){color:#ffe3ad}.love-word:nth-child(3n+1){color:#b9eaff}.love-word:nth-child(3n+2){color:#ffd5e7}
-.globe-caption{position:absolute;bottom:-4px;left:0;right:0;text-align:center;color:#d6eaff;font-size:.61rem;font-weight:900;letter-spacing:.22em;text-shadow:0 0 12px #82cfff}
-.orbit-planet{display:none!important}
-@keyframes loveGlobeRotate{from{transform:rotateX(-12deg) rotateY(0deg)}to{transform:rotateX(-12deg) rotateY(360deg)}}
-@media(max-width:720px){.love-globe-wrap{transform:translate(-50%,-50%) scale(.78);top:49%}.love-globe-wrap .globe-caption{font-size:.57rem}}
-@media(prefers-reduced-motion:reduce){.love-globe{animation:none!important}.memory-universe .memory{animation:none!important}}
+.love-word.name-word{font-size:clamp(7px,1.15vw,9px);font-weight:900;letter-spacing:.06em;color:#fff2b9!important;text-shadow:0 0 7px #fff,0 0 17px #ffcb76,0 0 25px #a5dfff}
+.globe-caption{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#e0efff;font-size:.65rem;font-weight:900;letter-spacing:.17em;text-shadow:0 0 12px #82cfff,0 0 25px #b9a6ff}
+.globe-instruction{position:absolute;left:0;right:0;bottom:-12px;text-align:center;color:#9dbce6;font-size:.55rem;letter-spacing:.19em;opacity:.8}
+.globe-orbit-accent{position:absolute;left:50%;top:48%;border:1px solid #fff1c45c;border-radius:50%;pointer-events:none;filter:drop-shadow(0 0 8px #ffe2a0)}
+.orbit-accent-one{width:470px;height:190px;transform:translate(-50%,-50%) rotate(-18deg)}
+.orbit-accent-two{width:420px;height:145px;transform:translate(-50%,-50%) rotate(53deg);border-color:#9cdfff5c}
+.globe-satellite{position:absolute;z-index:7;font-size:clamp(1.35rem,3vw,2rem);filter:drop-shadow(0 0 14px #8ddaff);pointer-events:none}
+.satellite-one{left:7%;top:17%;animation:satelliteDrift 7s ease-in-out infinite}
+.satellite-two{right:10%;top:19%;color:#ffe6af;animation:satelliteDrift 5.5s ease-in-out infinite reverse}
+.satellite-three{right:13%;bottom:18%;animation:satelliteDrift 8s ease-in-out infinite}
+@keyframes satelliteDrift{50%{translate:0 -12px;rotate:12deg}}
+@media(max-width:720px){.love-globe-wrap{width:100%;height:360px;top:47%}.love-globe{top:45%}.love-globe:before{width:270px;height:270px;left:-135px;top:-135px}.love-globe:after{width:284px;height:284px;left:-142px;top:-142px}.love-globe-wrap:before{width:330px;height:140px}.love-globe-wrap:after{width:315px;height:125px}.orbit-accent-one{width:340px;height:145px}.orbit-accent-two{width:315px;height:120px}.globe-caption{bottom:1px;font-size:.53rem;letter-spacing:.1em}.globe-instruction{bottom:-16px;font-size:.49rem}.love-word{font-size:8px}.love-word.name-word{font-size:7px}.satellite-one{left:2%;top:17%}.satellite-two{right:3%;top:19%}.satellite-three{right:5%;bottom:15%}}
+
 
 /* Distinctive keepsake frame for the selected memory */
 .modal-frame{border:3px solid transparent!important;background:linear-gradient(145deg,#152c5d,#070f2b) padding-box,conic-gradient(from 25deg,#8bd8ff,#f8d99c,#f2a8d0,#b8a8ff,#8bd8ff) border-box!important;box-shadow:0 0 0 5px #82cfff1e,0 0 65px #72caff66,0 18px 70px #0009!important}
 .love-word{font-size:10px;letter-spacing:.08em;text-transform:lowercase}
+
+/* FINAL EDITORIAL POLISH · PERSONAL MESSAGE, CAKE LAYOUT, FINALE */
+.cakearea{width:min(100%,1040px);margin:clamp(22px,4vw,38px) auto;grid-template-columns:minmax(0,1.08fr) minmax(310px,.92fr);gap:clamp(16px,2.5vw,30px);align-items:stretch}
+.cake-stage,.cake-controls{min-width:0;min-height:440px;height:100%;border:1px solid #a1d9ff35;border-radius:26px;box-shadow:0 20px 55px #02081755,inset 0 0 34px #7cbfff0c}
+.cake-stage{padding:clamp(16px,3vw,28px);overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#a46c9a24,transparent 62%),linear-gradient(145deg,#102653b8,#091632e8)}
+.cake-controls{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:flex-start;gap:14px;background:linear-gradient(145deg,#183c875c,#08173ce8)}
+.cake-stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%;margin:0 0 14px}
+.cake-stepper span{display:flex;justify-content:center;align-items:center;min-height:31px;padding:5px 4px;border-radius:9px;text-align:center;font-size:clamp(.48rem,.7vw,.62rem);letter-spacing:.045em;white-space:nowrap;background:#0c1b3b7d;border:1px solid #8dcaff28}
+.cake-stepper span.current{background:linear-gradient(120deg,#345987,#71507e);border-color:#ffdfa0;color:#fff2d0;box-shadow:0 0 18px #ffdfa022}
+.cake-stepper span.done{background:#153b4c;border-color:#9cebd555;color:#a8f0dc}
+.cake-controls h2.serif{font-size:clamp(2rem,3vw,2.65rem)!important;line-height:1.03;margin:.25em 0 .4em}
+.cake-controls p{margin:.65em 0;line-height:1.58}
+.cake-controls .field{margin:16px 0}
+.cake-controls .field textarea{min-height:108px}
+.cake-controls .btn{display:inline-flex;justify-content:center;align-items:center;min-height:46px;margin:6px 6px 6px 0;padding:12px 18px;white-space:normal}
+.cake-controls .btn:focus-visible,.cake-knife:focus-visible{outline:2px solid #ffe6b0;outline-offset:3px}
+#lightPanel,#cakeWishPanel,#blowPanel,#cutPanel,#sharePanel{width:100%;animation:up .45s ease both}
+#lightPanel .hint,#blowPanel .hint{border-left:2px solid #92d8ff;padding:7px 11px;background:#0c224b66;border-radius:0 10px 10px 0}
+#cakeStatus{margin-top:auto;padding:13px 14px;border:1px solid #8dcaff27;border-radius:13px;background:#08193477;line-height:1.45;min-height:48px}
+.cake-stage .cake-hint{max-width:340px;padding:8px 14px;border-radius:99px;background:#081a39a8;border:1px solid #93d9ff30;text-align:center}
+.cake-stage .slice-plate{right:3%;bottom:26px}
+.cake-stage .birthday-cake{flex:0 0 auto}
+.cake-knife{width:54px;height:54px;display:grid;place-items:center}
+.cake-knife[hidden]{display:none!important}
+.cake-slice.cut{opacity:1;transform:translate(25px,28px) rotate(12deg) scale(1.1)}
+.cake-slice.shared{opacity:1;transform:translate(112px,78px) rotate(23deg) scale(1.2)}
+.gifts{width:min(100%,780px);margin:32px auto;gap:clamp(10px,2vw,18px)}
+.gift{min-height:144px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;border-radius:22px;background:linear-gradient(145deg,#19396c,#111b43);box-shadow:inset 0 1px #d5eeff18,0 12px 34px #0004;transition:transform .28s,border-color .28s,box-shadow .28s}
+.gift:hover:not(:disabled){transform:translateY(-7px) rotate(-1deg);border-color:#ffdfa0;box-shadow:0 0 30px #8bcfff3c}
+.gift.opened{border-color:#9cebd5;color:#baf8e6;opacity:1!important;background:linear-gradient(145deg,#194b52,#12294a)}
+.gift small{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase}
+#giftResult{max-width:620px;margin:18px auto;padding:16px 20px;border:1px solid #9bd8ff30;border-radius:16px;background:#0b1c438c;line-height:1.55}
+.letter{width:min(100%,760px);max-width:760px;margin:28px auto;padding:clamp(25px,4vw,48px);text-align:left}
+.personal-message-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#183c8775,#08173ceF);border:1px solid #b4deff58}
+.personal-message-card>p:not(.eyebrow){text-align:justify;text-justify:inter-word;hyphens:auto;line-height:1.9;letter-spacing:.005em;margin:1.15em 0;color:#eaf4ff;text-indent:1.1em}
+.personal-message-card h2{text-align:left;margin-bottom:24px}
+.personal-message-card .eyebrow{text-align:left}
+.personal-message-card .message-sparkles{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0}
+.personal-message-card.message-revealed .message-sparkles{opacity:1}
+.message-sparkles:before,.message-sparkles:after{content:"✦　·　✧　　✦　·　✧　✦";position:absolute;left:-10%;right:-10%;color:#fff0c5;letter-spacing:.9em;text-shadow:0 0 15px #fff,0 0 30px #8edfff;animation:messageGlitter 7s linear infinite;white-space:nowrap}
+.message-sparkles:before{top:8%;font-size:12px}.message-sparkles:after{bottom:11%;font-size:9px;animation-delay:-3s}
+.message-word{display:inline-block;opacity:0;filter:blur(4px);transform:translate3d(0,12px,0) scale(.96);animation:messageWordForm .58s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:var(--word-delay,0ms);position:relative}
+.message-word.word-highlight{color:#ffe5b5;text-shadow:0 0 12px #ffdd9b66}
+.personal-message-card.message-revealed{animation:messageCardArrive .85s cubic-bezier(.2,.8,.2,1) both}
+.message-portal-transition{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(circle at center,#244a84 0,#101b49 35%,#03091c 85%);opacity:0;animation:portalMessageIn 1.65s ease forwards;pointer-events:none;overflow:hidden}
+.message-portal-transition:before,.message-portal-transition:after{content:"";position:absolute;width:min(82vw,650px);height:min(82vw,650px);border:1px solid #c3e8ffb0;border-radius:50%;box-shadow:0 0 35px #85d7ff6b,inset 0 0 40px #7ecaff35;animation:portalRingOpen 1.5s cubic-bezier(.15,.7,.2,1) forwards}
+.message-portal-transition:after{width:min(65vw,490px);height:min(65vw,490px);border-color:#ffdbb8a8;animation-delay:.08s}
+.portal-message-core{font:italic 600 clamp(2rem,6vw,4.5rem) "Cormorant Garamond",Georgia,serif;color:#fff1cf;text-align:center;text-shadow:0 0 25px #fff,0 0 65px #7ecfff;animation:portalCorePulse 1.5s ease both;z-index:1;padding:20px}
+.message-portal-stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#b7e3ff 1px,transparent 1.8px);background-size:54px 54px,91px 91px;background-position:0 0,22px 33px;opacity:0;animation:portalStarsFlash 1.5s ease forwards}
+.message-word-space{white-space:pre-wrap}
+.final-message-card{max-width:780px;padding:clamp(26px,4.5vw,52px);border:1px solid #c3e6ff5c;background:linear-gradient(145deg,#102854ef,#0a1633f5);box-shadow:0 0 0 5px #88d7ff13,0 25px 75px #0007}
+.final-message-card>p:not(.eyebrow):not(.ending-final-quote){text-align:justify;text-justify:inter-word;line-height:1.85;color:#eaf4ff;margin:1.1em 0}
+.final-message-card .ending-final-quote{text-align:center;text-wrap:balance;margin:28px auto;padding:24px 18px;border-top:1px solid #ffdfaa66;border-bottom:1px solid #ffdfaa66;max-width:650px}
+.wishlist-card{max-width:780px;padding:clamp(22px,4vw,42px);border:1px solid #a5ddff45;background:linear-gradient(145deg,#10294fee,#0a1534f5)}
+.wishlist-card .field textarea{min-height:100px;line-height:1.55}
+.ending-reveal{padding:12px 0 32px}
+.ending-complete{max-width:650px;margin:20px auto;padding:16px 20px;border:1px solid #9cebd555;border-radius:16px;background:#102b477e;text-align:center}
+.ending-stage .ending-transit .quote-line{max-width:650px;margin:26px auto}
+@keyframes messageWordForm{to{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}}
+@keyframes messageCardArrive{0%{opacity:0;transform:translateY(38px) scale(.98);filter:blur(7px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes messageGlitter{0%{transform:translateX(0);opacity:0}15%{opacity:.9}85%{opacity:.65}100%{transform:translateX(15%);opacity:0}}
+@keyframes portalMessageIn{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes portalRingOpen{0%{transform:scale(.08) rotate(-40deg);opacity:0}25%{opacity:1}100%{transform:scale(1.4) rotate(35deg);opacity:0}}
+@keyframes portalCorePulse{0%{opacity:0;transform:scale(.6);filter:blur(10px)}35%{opacity:1;transform:scale(1);filter:blur(0)}80%{opacity:1}100%{opacity:0;transform:scale(1.15);filter:blur(5px)}}
+@keyframes portalStarsFlash{0%{opacity:0}35%{opacity:.8}100%{opacity:0}}
+@media(max-width:720px){
+ .cakearea{grid-template-columns:minmax(0,1fr);gap:14px;margin:20px auto}
+ .cake-stage,.cake-controls{min-height:unset;height:auto}
+ .cake-stage{min-height:340px;padding:16px 8px}
+ .cake-controls{padding:20px 17px}
+ .cake-stepper span{font-size:.5rem;letter-spacing:0;padding:5px 2px}
+ .cake-controls h2.serif{font-size:2.05rem!important}
+ .cake-stage .slice-plate{right:0;bottom:15px}
+ .letter{padding:24px 20px}
+ .personal-message-card>p:not(.eyebrow){line-height:1.82;text-align:justify;text-indent:.7em}
+ .message-portal-transition:before{width:88vw;height:88vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .love-globe-wrap:before,.love-globe-wrap:after,.globe-satellite,.message-sparkles:before,.message-sparkles:after{animation:none!important}
+ .message-word{animation:none!important;opacity:1;filter:none;transform:none}
+ .message-portal-transition{display:none!important}
+}
 </style></head><body><canvas id="stars"></canvas><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="cosmic-effects" id="cosmicEffects"></div><div class="cosmic-tools"><button class="cosmic-tool" id="summonMeteor" aria-label="Summon a clickable meteor" title="Summon a meteor">☄</button></div><div class="music-dock" id="musicDock"><div class="dock-meta"><span class="dock-note">♫ NOW PLAYING</span><strong id="dockTitle">Choose your soundtrack</strong><small id="dockSub">Your music will follow every portal</small></div><audio id="audio" controls preload="metadata" loop></audio></div><div class="photo-modal" id="photoModal" aria-hidden="true"><button class="modal-close" id="modalClose" aria-label="Close photo">×</button><div class="modal-frame"><img id="modalPhoto" alt="A memory worth keeping"><div class="modal-caption"><span class="eyebrow">A little piece of forever</span><p id="modalQuote"></p><small id="modalCounter"></small><button class="btn ghost secret-toggle" id="secretToggle" aria-expanded="false">Reveal a hidden message ✧</button><p class="secret-message" id="secretMessage" hidden></p><p class="sound-note" id="memorySoundNote">A soft constellation chime is playing.</p></div></div></div><main>
 <section class="screen active" id="login"><div class="wrap grid"><div><p class="eyebrow">A private transmission · Birthday edition 21</p><h1 class="serif">Welcome to<br><span class="gradient">your multiverse.</span></h1><p class="muted">A little universe is waiting beyond this portal. Only one person has the coordinates.</p><div class="orbital"><div class="planet"></div><div class="ship">🛸</div><div class="alien">👽</div></div></div><div class="card login"><p class="eyebrow">Identity verification</p><h2 class="serif" style="font-size:2.7rem">Hello, birthday girl.</h2><p class="muted">Two coordinates will unlock this journey. Read each instruction carefully, then enter your details using capital letters.</p><div class="field"><label for="guest">Full name</label><input id="guest" placeholder="TYPE YOUR FULL NAME IN CAPITAL LETTERS" autocomplete="off"></div><div class="field"><label for="code">Access code</label><input id="code" placeholder="TYPE YOUR BIRTHPLACE AND DATE OF BIRTH" autocomplete="off"></div><p class="hint">First field: enter your complete name in CAPITAL LETTERS.<br>Second field: enter your birthplace followed by your date of birth, all in CAPITAL LETTERS, with spaces only and no commas.</p><p id="error" class="hint" style="color:#ffaad0;min-height:24px"></p><button class="btn" id="loginBtn">Unlock the portal ✦</button><p class="hint">Made for one extraordinary human.</p></div></div></section>
 <section class="screen" id="launch"><div class="wrap stage"><div class="topline"><span>Mission 01 · Departure</span><span class="bar"><i style="width:16%"></i></span><span>01 / 06</span></div><p class="eyebrow">Transmission received</p><h1 class="serif">The universe called.<br><span class="gradient">It is your day.</span></h1><div class="shipbig">🛸</div><p class="muted">Tonight, the stars have rearranged themselves for one reason: to guide you through a collection of moments, wishes, and little pieces of a story that deserves to be celebrated. This is not a race. Take your time, look around, and let every constellation tell you something.</p><button class="btn" id="launchBtn">Prepare for take-off →</button></div></section>
 <section class="screen" id="music"><div class="wrap stage"><div class="topline"><span>Mission 02 · Soundtrack</span><span class="bar"><i style="width:32%"></i></span><span>02 / 06</span></div><p class="eyebrow">Choose your cosmic soundtrack</p><h1 class="serif">Every journey needs a <span class="gradient">song.</span></h1><p class="muted">Pick one song to accompany your trip.</p><div class="songlist"><button class="song" data-song="0">♫ <b>Ingatlah Hari Ini</b><small>Project Pop</small></button><button class="song" data-song="1">✧ <b>XXL</b><small>LANY</small></button><button class="song" data-song="2">☾ <b>Closer</b><small>The Chainsmokers ft. Halsey</small></button></div><p class="hint" id="songStatus">Choose a song to preview it.</p><button class="btn" id="musicNext" disabled>Let's explore →</button></div></section>
-<section class="screen" id="journey"><div class="wrap stage"><div class="topline"><span>Mission 03 · Exploration</span><span class="bar"><i style="width:49%"></i></span><span>03 / 06</span></div><p class="eyebrow">A universe made of memories</p><h1 class="serif">Look outside.<br><span class="gradient">Look what we found.</span></h1><p class="muted">Settle into your seat. Beyond this window are fifteen memory stars, each carrying a moment from the years and days that made this universe feel a little warmer. Some memories may make you smile, some may feel like a time capsule, and all of them are here to remind you that beautiful moments deserve to be revisited.</p><div class="cosmic-flight"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="love-globe-wrap" aria-label="A rotating globe made of romantic words"><div class="love-globe" id="loveGlobe"></div><span class="globe-caption">A WHOLE WORLD IN YOUR SMILE</span></div><div class="flight-ship">🛸</div><div class="flight-label">MEMORY GALAXY · 15 STARS</div></div><h2 class="serif" style="font-size:clamp(2.2rem,5vw,3.5rem)">Our little <span class="gradient">constellations.</span></h2><p class="muted">Let the memories drift around you. Every picture is a tiny star from a story worth keeping.</p><div class="memory-timeline" aria-label="Memory timeline">
+<section class="screen" id="journey"><div class="wrap stage"><div class="topline"><span>Mission 03 · Exploration</span><span class="bar"><i style="width:49%"></i></span><span>03 / 06</span></div><p class="eyebrow">A universe made of memories</p><h1 class="serif">Look outside.<br><span class="gradient">Look what we found.</span></h1><p class="muted">Settle into your seat. Beyond this window are fifteen memory stars, each carrying a moment from the years and days that made this universe feel a little warmer. Some memories may make you smile, some may feel like a time capsule, and all of them are here to remind you that beautiful moments deserve to be revisited.</p><div class="cosmic-flight"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="love-globe-wrap" id="loveGlobeWrap" role="group" aria-label="Drag to rotate a globe made of romantic words"><div class="globe-orbit-accent orbit-accent-one"></div><div class="globe-orbit-accent orbit-accent-two"></div><div class="globe-satellite satellite-one">🪐</div><div class="globe-satellite satellite-two">✧</div><div class="globe-satellite satellite-three">🌙</div><div class="love-globe" id="loveGlobe"></div><span class="globe-caption">DESVINA DWISANTICA ELISYA · YOUR OWN LITTLE UNIVERSE</span><span class="globe-instruction">DRAG TO TURN THE WORLD ✦</span></div><div class="flight-ship">🛸</div><div class="flight-label">MEMORY GALAXY · 15 STARS</div></div><h2 class="serif" style="font-size:clamp(2.2rem,5vw,3.5rem)">Our little <span class="gradient">constellations.</span></h2><p class="muted">Let the memories drift around you. Every picture is a tiny star from a story worth keeping.</p><div class="memory-timeline" aria-label="Memory timeline">
  <span class="timeline-label">MEMORY TIMELINE · SAVED SEQUENCE</span>
  <div class="timeline-filters">
  <button class="timeline-filter active" data-era-filter="all" aria-pressed="true">All stars · 15</button>
@@ -122,7 +217,7 @@
  <p class="timeline-hint">Explore the moments in sequence. Drag the small handle on any photo to rearrange your constellation.</p>
  </div>
  <div class="memories memory-universe" id="memories" aria-label="Interactive memory constellation"><p class="muted">Loading memory stars...</p></div><p class="quote-line">“If I could collect every little moment that made me smile, I would turn them into stars and build you a sky of your own.”</p><button class="btn" id="starNext">Chase the brightest star →</button></div></section>
-<section class="screen" id="wish"><div class="wrap stage"><div class="topline"><span>Mission 04 · The brightest star</span><span class="bar"><i style="width:66%"></i></span><span>04 / 06</span></div><div class="star"></div><p class="eyebrow">A message from the captain</p><h1 class="serif">For your <span class="gradient">21st orbit.</span></h1><p class="muted">We have travelled past quiet planets and familiar constellations. Now, at the edge of this galaxy, one star shines a little brighter. It has been keeping a letter safe until the right day arrived.</p><div class="card letter"><p class="eyebrow">A personal birthday letter</p><h2 class="serif" style="font-size:2.5rem">Dear Desvina,</h2><p>Hallooo Elisyaaa, selamat ulang tahun yang ke-21 yaa.</p><p>Gak nyangka udah 21 tahun aja. di usia ini, banyak bab baru dan awal karier menantimu ke depan. Aku tahu prosesnya gak selalu gampang, dan aku selalu berdoa semoga semua hal berat yang kamu hadapi cuma jadi batu loncatan dan pelajaran biar kamu melangkah lebih bijak ke depannya.</p><p>Hari ini waktunya enjoy dulu, senyum yang lepas, dan jaga mood tetap bagus ya. Semoga Allah limpahkan apa pun yang kamu harapkan serta kebahagiaan yang utuh di setiap langkah hidupmu.</p><p>Jangan lupa sholat dan terus jaga imanmu ya. Kalau mulai capek atau gampang bad mood dan marah, tarik napas dulu, kamu udah gede, semua pasti bisa dipikirin pelan-pelan dengan kepala dingin.</p><p>Selamat ulang tahun ya, otanjoubi omedetou, shēngrì kuàilè, saeng-il chughahaeyo, sugeng ambal warsa.</p></div><button class="btn" id="cakeNext">Continue to your birthday cake →</button></div></section>
+<section class="screen" id="wish"><div class="wrap stage"><div class="topline"><span>Mission 04 · The brightest star</span><span class="bar"><i style="width:66%"></i></span><span>04 / 06</span></div><div class="star"></div><p class="eyebrow">A message from the captain</p><h1 class="serif">For your <span class="gradient">21st orbit.</span></h1><p class="muted">We have travelled past quiet planets and familiar constellations. Now, at the edge of this galaxy, one star shines a little brighter. It has been keeping a letter safe until the right day arrived.</p><div class="card letter personal-message-card" id="personalMessageCard"><div class="message-sparkles" aria-hidden="true"></div><p class="eyebrow">A personal birthday letter</p><h2 class="serif" style="font-size:2.5rem">Dear Desvina,</h2><p>Hallooo Elisyaaa, selamat ulang tahun yang ke-21 yaa.</p><p>Gak nyangka udah 21 tahun aja. di usia ini, banyak bab baru dan awal karier menantimu ke depan. Aku tahu prosesnya gak selalu gampang, dan aku selalu berdoa semoga semua hal berat yang kamu hadapi cuma jadi batu loncatan dan pelajaran biar kamu melangkah lebih bijak ke depannya.</p><p>Hari ini waktunya enjoy dulu, senyum yang lepas, dan jaga mood tetap bagus ya. Semoga Allah limpahkan apa pun yang kamu harapkan serta kebahagiaan yang utuh di setiap langkah hidupmu.</p><p>Jangan lupa sholat dan terus jaga imanmu ya. Kalau mulai capek atau gampang bad mood dan marah, tarik napas dulu, kamu udah gede, semua pasti bisa dipikirin pelan-pelan dengan kepala dingin.</p><p>Selamat ulang tahun ya, otanjoubi omedetou, shēngrì kuàilè, saeng-il chughahaeyo, sugeng ambal warsa.</p></div><button class="btn" id="cakeNext">Continue to your birthday cake →</button></div></section>
 <section class="screen" id="cakeScreen"><div class="wrap stage">
  <div class="topline"><span>Mission 05 · Birthday ritual</span><span class="bar"><i style="width:82%"></i></span><span>05 / 06</span></div>
  <p class="eyebrow">A birthday ritual, made for you</p><h1 class="serif">A little cake for a <span class="gradient">big day.</span></h1>
@@ -172,7 +267,7 @@
   <h1 class="serif">One last thing<br><span class="gradient">before the stars go quiet.</span></h1>
   <p class="muted">The music will stay with us for this final moment. Open the letter when you are ready.</p>
   <button class="btn" id="unlockFinalLetter">Open the final letter ✉</button>
-  <div class="card letter final-letter" id="finalLetter" hidden>
+  <div class="card letter final-letter final-message-card" id="finalLetter" hidden>
    <p class="eyebrow">A letter from this little universe</p><h2 class="serif" style="font-size:2.7rem">Dear Desvina,</h2>
    <p>Thank you for every smile, every little memory, and every moment that made this universe feel less ordinary. I hope the year ahead is gentle with you. I hope you keep finding places where you feel understood, people who celebrate your light, and courage for every new beginning.</p>
    <p>Whenever life feels too wide or the road feels uncertain, remember how much beauty can fit inside one small moment. You deserve days that feel peaceful, dreams that feel possible, and happiness that does not need a special occasion.</p>
@@ -198,7 +293,27 @@ const $=id=>document.getElementById(id);
 const screenIds=['login','launch','music','journey','wish','cakeScreen','gifts','ending'];
 let toastTimer=null;
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
-function show(id){screenIds.forEach(key=>{const el=$(key);if(el)el.classList.toggle('active',key===id)});window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+let personalMessagePlayed=false;
+function animatePersonalMessage(){
+ const card=$('personalMessageCard');if(!card||personalMessagePlayed)return;personalMessagePlayed=true;
+ card.classList.remove('message-revealed');
+ card.querySelectorAll('p:not(.eyebrow)').forEach(paragraph=>{
+  const text=paragraph.textContent;paragraph.textContent='';
+  const pieces=text.split(/(\s+)/);let wordIndex=0;
+  pieces.forEach(piece=>{if(!piece)return;if(/^\s+$/.test(piece)){paragraph.appendChild(document.createTextNode(piece));return}
+   const span=document.createElement('span');span.className='message-word';span.textContent=piece;span.style.setProperty('--word-delay',Math.min(wordIndex*17,1600)+'ms');if(/[A-Z]/.test(piece)&&wordIndex<4)span.classList.add('word-highlight');paragraph.appendChild(span);wordIndex++;
+  });
+ });
+ card.classList.add('message-revealed');
+}
+function enterPersonalMessage(){
+ const overlay=document.createElement('div');overlay.className='message-portal-transition';
+ const stars=document.createElement('div');stars.className='message-portal-stars';overlay.appendChild(stars);
+ const core=document.createElement('div');core.className='portal-message-core';core.textContent='A little universe, just for you.';overlay.appendChild(core);
+ document.body.appendChild(overlay);
+ setTimeout(()=>{overlay.remove();animatePersonalMessage();$('personalMessageCard').scrollIntoView({behavior:'smooth',block:'center'})},1500);
+}
+function show(id){screenIds.forEach(key=>{const el=$(key);if(el)el.classList.toggle('active',key===id)});window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(id==='wish'&&!personalMessagePlayed){$('personalMessageCard').classList.remove('message-revealed');enterPersonalMessage()}}
 $('loginBtn').addEventListener('click',()=>{if($('guest').value.trim().toUpperCase()==='DESVINA DWISANTICA ELISYA'&&$('code').value.trim().toUpperCase()==='NGANJUK 9 DESEMBER 2005'){show('launch')}else{$('error').textContent='The coordinates do not match. Please check the instructions and try again.'}});
 ['guest','code'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()}));
 $('launchBtn').addEventListener('click',()=>show('music'));
@@ -221,7 +336,49 @@ gallery.innerHTML='<svg class="constellation-lines" id="constellationLines" aria
 gallery.querySelectorAll('img').forEach((img,index)=>img.addEventListener('error',()=>{const card=img.closest('.memory');if(card){card.classList.add('image-missing');img.alt='Photo '+(index+1)+' could not be loaded';const cap=card.querySelector('.memory-caption');if(cap)cap.innerHTML='<strong>MEMORY STAR '+String(index+1).padStart(2,'0')+'</strong>Photo file unavailable'}}));
 
 /* Create a slowly rotating sphere written from romantic phrases */
-function buildLoveGlobe(){const globe=$('loveGlobe');if(!globe||globe.childElementCount)return;const words=['you','are','my','brightest','star','my','favourite','universe','love','you','shine','always','with','you','my','world','dream','smile','light','together','every','little','moment','matters','beautiful','soul','keep','shining','birthday','girl','kind','heart','soft','days','warm','glow','forever','wish','upon','a','star','our','own','galaxy'];const total=112,golden=Math.PI*(3-Math.sqrt(5)),radius=102;for(let i=0;i<total;i++){const y=1-(i/(total-1))*2;const ring=Math.sqrt(1-y*y);const theta=golden*i;const x=Math.cos(theta)*ring,z=Math.sin(theta)*ring;const node=document.createElement('span');node.className='love-word';node.textContent=words[i%words.length];node.style.transform='translate3d('+((x*radius)-50)+'px,'+((y*radius)-5)+'px,'+(z*radius)+'px) rotateY('+(Math.atan2(x,z)*180/Math.PI)+'deg)';node.style.opacity=(.48+((z+1)/2)*.48).toFixed(2);globe.appendChild(node)}}
+function buildLoveGlobe(){
+ const globe=$('loveGlobe'),wrap=$('loveGlobeWrap');
+ if(!globe||!wrap||globe.dataset.ready==='true')return;
+ globe.dataset.ready='true';
+ const phrases=[
+  'you are my brightest star','my favourite little universe','the world feels softer with you','you make ordinary days glow',
+  'every little moment matters','a thousand reasons to smile','my heart keeps your light','the sky is brighter with you',
+  'you are a beautiful beginning','always worth celebrating','my favourite constellation','may your dreams find their way',
+  'you make this world warmer','keep shining birthday girl','you deserve gentle mornings','I hope you always feel loved',
+  'even the quiet days are beautiful','may courage walk beside you','you are more than enough','let your heart stay curious',
+  'may every road lead to joy','your laughter is its own melody','the moon keeps your wishes safe','a soft place in a busy world',
+  'you make small things magical','may peace find you often','a new chapter full of light','I hope you bloom in your time',
+  'beautiful things are still ahead','you have a light of your own','one wish one thousand possibilities'
+ ];
+ const words=phrases.join(' · ').split(/\s+/).filter(Boolean);
+ const total=184,golden=Math.PI*(3-Math.sqrt(5)),radius=164;
+ for(let i=0;i<total;i++){
+  const y=1-(i/(total-1))*2,ring=Math.sqrt(1-y*y),theta=golden*i;
+  const x=Math.cos(theta)*ring,z=Math.sin(theta)*ring;
+  const node=document.createElement('span');node.className='love-word';node.textContent=words[(i*3+i%7)%words.length];
+  node.style.transform='translate3d('+(x*radius)+'px,'+(y*radius)+'px,'+(z*radius)+'px) translate(-50%,-50%) rotateY('+(Math.atan2(x,z)*180/Math.PI)+'deg)';
+  node.style.opacity=(.35+((z+1)/2)*.65).toFixed(2);
+  node.style.fontSize=(8+(Math.max(0,z)*1.6))+'px';
+  globe.appendChild(node);
+ }
+ const name='DESVINA DWISANTICA ELISYA';
+ [0,Math.PI/2,Math.PI,Math.PI*1.5].forEach((angle,index)=>{
+  const node=document.createElement('span');node.className='love-word name-word';node.textContent=name;
+  const x=Math.sin(angle)*radius*.99,z=Math.cos(angle)*radius*.99,y=(index%2===0?0.03:-0.03);
+  node.style.transform='translate3d('+x+'px,'+(y*radius)+'px,'+z+'px) translate(-50%,-50%) rotateY('+(-angle*180/Math.PI)+'deg)';
+  node.style.opacity='1';globe.appendChild(node);
+ });
+ let yaw=0,pitch=-10,drag=null,lastTime=0,frame=0;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function paint(){globe.style.transform='rotateX('+pitch+'deg) rotateY('+yaw+'deg)';}
+ function animate(time){if(!drag&&!reduced){const delta=lastTime?Math.min(40,time-lastTime):16;yaw+=delta*.0048;}lastTime=time;paint();frame=requestAnimationFrame(animate)}
+ wrap.addEventListener('pointerdown',event=>{drag={x:event.clientX,y:event.clientY,yaw,pitch};try{wrap.setPointerCapture(event.pointerId)}catch(error){}event.preventDefault()});
+ wrap.addEventListener('pointermove',event=>{if(!drag)return;const dx=event.clientX-drag.x,dy=event.clientY-drag.y;yaw=drag.yaw+dx*.55;pitch=Math.max(-48,Math.min(48,drag.pitch-dy*.42));paint()});
+ const release=()=>{drag=null};
+ wrap.addEventListener('pointerup',release);wrap.addEventListener('pointercancel',release);wrap.addEventListener('lostpointercapture',release);
+ frame=requestAnimationFrame(animate);
+ window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
+}
 buildLoveGlobe();
 const filters=document.querySelectorAll('[data-era-filter]');
 filters.forEach(filter=>filter.addEventListener('click',()=>{const era=filter.dataset.eraFilter;filters.forEach(item=>{const active=item===filter;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});gallery.querySelectorAll('.memory').forEach(card=>{card.hidden=era!=='all'&&card.dataset.era!==era});renderConstellation()}));
@@ -276,9 +433,9 @@ $('endingBtn').addEventListener('click',beginEnding);
 let endingStarted=false,endingAudioFade=false,endingFinished=false;
 function buildEndingOrbit(){const orbit=$('endingOrbit');orbit.innerHTML=pics.map((file,index)=>'<img src="assets/photos/'+encodeURIComponent(file)+'" alt="" loading="eager" style="--angle:'+(index*24)+'deg">').join('');orbit.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}))}
 function beginEnding(){if(endingStarted)return;endingStarted=true;show('ending');$('endingTransit').hidden=false;$('endingReveal').hidden=true;buildEndingOrbit();setTimeout(()=>{$('endingTransit').hidden=true;$('endingReveal').hidden=false;},5400)}
-function finishEnding(){player.pause();try{player.currentTime=0}catch(error){}player.volume=originalVolume;$('musicDock').classList.add('finished');$('endingComplete').hidden=false;$('wishlistCard').hidden=false;$('restartJourney').hidden=false;endingFinished=true}
-function fadeOutSoundtrack(duration){if(endingAudioFade)return;endingAudioFade=true;originalVolume=player.volume;if(!player.src||player.paused){setTimeout(finishEnding,1300);return}const start=performance.now(),volume=player.volume;function tick(now){const progress=Math.min(1,(now-start)/duration);player.volume=Math.max(0,volume*(1-progress));if(progress<1){requestAnimationFrame(tick)}else{finishEnding()}}requestAnimationFrame(tick)}
-$('unlockFinalLetter').addEventListener('click',()=>{if($('finalLetter').hidden){$('finalLetter').hidden=false;$('finalLetter').classList.add('unfolding');$('unlockFinalLetter').hidden=true;memoryChime();$('endingFinalQuote').scrollIntoView({behavior:'smooth',block:'center'});fadeOutSoundtrack(6500)}});
+function finishEnding(){player.pause();try{player.currentTime=0}catch(error){}player.volume=0;player.removeAttribute('src');player.load();$('musicDock').classList.add('finished');$('dockSub').textContent='The soundtrack has come to a gentle stop.';$('endingComplete').hidden=false;$('wishlistCard').hidden=false;$('restartJourney').hidden=false;endingFinished=true}
+function fadeOutSoundtrack(duration){if(endingAudioFade)return;endingAudioFade=true;originalVolume=player.volume;const finish=()=>finishEnding();if(!player.src||player.paused){setTimeout(finish,2400);return}const start=performance.now(),volume=player.volume;function tick(now){const progress=Math.min(1,(now-start)/duration);player.volume=Math.max(0,volume*(1-progress));if(progress<1){requestAnimationFrame(tick)}else{finish()}}requestAnimationFrame(tick)}
+$('unlockFinalLetter').addEventListener('click',()=>{if($('finalLetter').hidden){$('finalLetter').hidden=false;$('finalLetter').classList.add('unfolding');$('unlockFinalLetter').hidden=true;memoryChime();const quote=$('endingFinalQuote'),quoteText=quote.textContent;quote.textContent='';quoteText.split(/(\s+)/).forEach((piece,index)=>{if(!piece)return;if(/^\s+$/.test(piece)){quote.appendChild(document.createTextNode(piece));return}const word=document.createElement('span');word.className='message-word';word.textContent=piece;word.style.setProperty('--word-delay',Math.min(index*85,1900)+'ms');quote.appendChild(word)});$('endingFinalQuote').scrollIntoView({behavior:'smooth',block:'center'});fadeOutSoundtrack(7200)}});
 $('restartJourney').addEventListener('click',()=>window.location.reload());
 
 /* Keep WhatsApp handoff intact */
