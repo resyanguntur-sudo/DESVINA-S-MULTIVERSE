@@ -208,11 +208,28 @@
 .cosmic-flight .flight-label{z-index:8;bottom:13px}
 .love-globe-wrap{top:47%!important}
 @media(max-width:720px){.cosmic-flight{height:390px!important;min-height:390px!important}.love-globe-wrap{height:360px;top:47%!important}.love-globe:before{width:320px;height:320px;left:-160px;top:-160px}.love-globe:after{width:330px;height:330px;left:-165px;top:-165px}}
-</style></head><body><canvas id="stars"></canvas><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="cosmic-effects" id="cosmicEffects"></div><div class="cosmic-tools"><button class="cosmic-tool" id="summonMeteor" aria-label="Summon a clickable meteor" title="Summon a meteor">☄</button></div><div class="music-dock" id="musicDock"><div class="dock-meta"><span class="dock-note">♫ NOW PLAYING</span><strong id="dockTitle">Choose your soundtrack</strong><small id="dockSub">Your music will follow every portal</small></div><audio id="audio" controls preload="metadata" loop></audio></div><div class="photo-modal" id="photoModal" aria-hidden="true"><button class="modal-close" id="modalClose" aria-label="Close photo">×</button><div class="modal-frame"><img id="modalPhoto" alt="A memory worth keeping"><div class="modal-caption"><span class="eyebrow">A little piece of forever</span><p id="modalQuote"></p><small id="modalCounter"></small><button class="btn ghost secret-toggle" id="secretToggle" aria-expanded="false">Reveal a hidden message ✧</button><p class="secret-message" id="secretMessage" hidden></p><p class="sound-note" id="memorySoundNote">A soft constellation chime is playing.</p></div></div></div><main>
-<section class="screen active" id="login"><div class="wrap grid"><div><p class="eyebrow">A private transmission · Birthday edition 21</p><h1 class="serif">Welcome to<br><span class="gradient">your multiverse.</span></h1><p class="muted">A little universe is waiting beyond this portal. Only one person has the coordinates.</p><div class="orbital"><div class="planet"></div><div class="ship">🛸</div><div class="alien">👽</div></div></div><div class="card login"><p class="eyebrow">Identity verification</p><h2 class="serif" style="font-size:2.7rem">Hello, birthday girl.</h2><p class="muted">Two coordinates will unlock this journey. Read each instruction carefully, then enter your details using capital letters.</p><div class="field"><label for="guest">Full name</label><input id="guest" placeholder="TYPE YOUR FULL NAME IN CAPITAL LETTERS" autocomplete="off"></div><div class="field"><label for="code">Access code</label><input id="code" placeholder="TYPE YOUR BIRTHPLACE AND DATE OF BIRTH" autocomplete="off"></div><p class="hint">First field: enter your complete name in CAPITAL LETTERS.<br>Second field: enter your birthplace followed by your date of birth, all in CAPITAL LETTERS, with spaces only and no commas.</p><p id="error" class="hint" style="color:#ffaad0;min-height:24px"></p><button class="btn" id="loginBtn">Unlock the portal ✦</button><p class="hint">Made for one extraordinary human.</p></div></div></section>
+
+/* Custom vector artwork replaces generic emoji-like decoration. */
+.ship svg,.flight-ship svg{display:block;width:100%;height:100%;overflow:visible}
+.ship{display:grid;place-items:center}
+.alien svg{width:100%;height:100%;display:block}
+.globe-satellite svg{display:block;width:100%;height:100%}
+.cosmic-tool svg{display:block;width:100%;height:100%;padding:8px}
+.cake-slice{width:52px;height:48px;display:grid;place-items:center;font-size:0}
+.slice-wedge{position:relative;display:block;width:46px;height:33px;clip-path:polygon(0 0,100% 10%,76% 100%,10% 77%);background:linear-gradient(135deg,#ffebce,#e8a7a6 55%,#c66f91);border:1px solid #fff0cf;filter:drop-shadow(0 0 8px #ffdb9c)}
+.slice-wedge:before{content:"";position:absolute;left:0;top:0;width:100%;height:9px;background:#fff0d8;border-radius:50%}
+.slice-wedge i{position:absolute;left:13px;top:15px;width:5px;height:5px;border-radius:50%;background:#a7ddff;box-shadow:12px 3px #ffd6a5}
+.plate-art{display:block;width:66px;height:28px;margin:auto;border-radius:50%;border:3px solid #d5eaff;background:radial-gradient(ellipse,#7e9cc8 0 40%,#dcecff 43% 50%,#a3c2e7 54%);box-shadow:0 5px 12px #02081766}
+.slice-plate{font-size:0}.slice-plate small{font-size:.62rem}
+.cake-knife svg{width:42px;height:42px;display:block}
+.alien-rocket{width:150px;height:86px;padding:4px;display:grid;place-items:center}
+.alien-rocket-art{width:100%;height:100%;display:block;filter:drop-shadow(0 0 10px #a2dcff)}
+.cake-controls .btn svg{width:18px;height:18px;vertical-align:middle}
+</style></head><body><canvas id="stars"></canvas><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="cosmic-effects" id="cosmicEffects"></div><div class="cosmic-tools"><button class="cosmic-tool" id="summonMeteor" aria-label="Summon a clickable meteor" title="Summon a meteor"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 L28 20 M4 33 L16 34 M14 44 L19 30 M27 10 L38 3 L34 16Z" fill="none" stroke="#ffe5ab" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="19" r="7" fill="#bcecff" stroke="#fff" stroke-width="2"/></svg></button></div><div class="music-dock" id="musicDock"><div class="dock-meta"><span class="dock-note">♫ NOW PLAYING</span><strong id="dockTitle">Choose your soundtrack</strong><small id="dockSub">Your music will follow every portal</small></div><audio id="audio" controls preload="metadata" loop></audio></div><div class="photo-modal" id="photoModal" aria-hidden="true"><button class="modal-close" id="modalClose" aria-label="Close photo">×</button><div class="modal-frame"><img id="modalPhoto" alt="A memory worth keeping"><div class="modal-caption"><span class="eyebrow">A little piece of forever</span><p id="modalQuote"></p><small id="modalCounter"></small><button class="btn ghost secret-toggle" id="secretToggle" aria-expanded="false">Reveal a hidden message ✧</button><p class="secret-message" id="secretMessage" hidden></p><p class="sound-note" id="memorySoundNote">A soft constellation chime is playing.</p></div></div></div><main>
+<section class="screen active" id="login"><div class="wrap grid"><div><p class="eyebrow">A private transmission · Birthday edition 21</p><h1 class="serif">Welcome to<br><span class="gradient">your multiverse.</span></h1><p class="muted">A little universe is waiting beyond this portal. Only one person has the coordinates.</p><div class="orbital"><div class="planet"></div><div class="ship" aria-hidden="true"><svg viewBox="0 0 120 68"><path d="M12 39 Q60 3 108 39 Q88 55 60 55 Q32 55 12 39Z" fill="#dcecff" stroke="#82d8ff" stroke-width="3"/><path d="M28 40 Q60 20 92 40 Q60 50 28 40Z" fill="#8296cc"/><path d="M48 18 Q60 2 72 18" fill="#9de8ff" stroke="#82d8ff" stroke-width="2"/><circle cx="42" cy="39" r="3" fill="#8ecfff"/><circle cx="60" cy="34" r="3" fill="#8ecfff"/><circle cx="78" cy="39" r="3" fill="#8ecfff"/></svg></div><div class="alien" aria-hidden="true"><svg viewBox="0 0 80 90"><path d="M40 8 C17 8 9 29 13 48 C16 69 29 79 40 79 C51 79 64 69 67 48 C71 29 63 8 40 8Z" fill="#a7e9d3" stroke="#d7fff0" stroke-width="3"/><ellipse cx="27" cy="42" rx="10" ry="14" fill="#172c55"/><ellipse cx="53" cy="42" rx="10" ry="14" fill="#172c55"/><circle cx="30" cy="37" r="3" fill="#dffcff"/><circle cx="56" cy="37" r="3" fill="#dffcff"/><path d="M31 60 Q40 67 49 60" fill="none" stroke="#267a70" stroke-width="3" stroke-linecap="round"/></svg></div></div></div><div class="card login"><p class="eyebrow">Identity verification</p><h2 class="serif" style="font-size:2.7rem">Hello, birthday girl.</h2><p class="muted">Two coordinates will unlock this journey. Read each instruction carefully, then enter your details using capital letters.</p><div class="field"><label for="guest">Full name</label><input id="guest" placeholder="TYPE YOUR FULL NAME IN CAPITAL LETTERS" autocomplete="off"></div><div class="field"><label for="code">Access code</label><input id="code" placeholder="TYPE YOUR BIRTHPLACE AND DATE OF BIRTH" autocomplete="off"></div><p class="hint">First field: enter your complete name in CAPITAL LETTERS.<br>Second field: enter your birthplace followed by your date of birth, all in CAPITAL LETTERS, with spaces only and no commas.</p><p id="error" class="hint" style="color:#ffaad0;min-height:24px"></p><button class="btn" id="loginBtn">Unlock the portal ✦</button><p class="hint">Made for one extraordinary human.</p></div></div></section>
 <section class="screen" id="launch"><div class="wrap stage"><div class="topline"><span>Mission 01 · Departure</span><span class="bar"><i style="width:16%"></i></span><span>01 / 06</span></div><p class="eyebrow">Transmission received</p><h1 class="serif">The universe called.<br><span class="gradient">It is your day.</span></h1><div class="shipbig">🛸</div><p class="muted">Tonight, the stars have rearranged themselves for one reason: to guide you through a collection of moments, wishes, and little pieces of a story that deserves to be celebrated. This is not a race. Take your time, look around, and let every constellation tell you something.</p><button class="btn" id="launchBtn">Prepare for take-off →</button></div></section>
 <section class="screen" id="music"><div class="wrap stage"><div class="topline"><span>Mission 02 · Soundtrack</span><span class="bar"><i style="width:32%"></i></span><span>02 / 06</span></div><p class="eyebrow">Choose your cosmic soundtrack</p><h1 class="serif">Every journey needs a <span class="gradient">song.</span></h1><p class="muted">Pick one song to accompany your trip.</p><div class="songlist"><button class="song" data-song="0">♫ <b>Ingatlah Hari Ini</b><small>Project Pop</small></button><button class="song" data-song="1">✧ <b>XXL</b><small>LANY</small></button><button class="song" data-song="2">☾ <b>Closer</b><small>The Chainsmokers ft. Halsey</small></button></div><p class="hint" id="songStatus">Choose a song to preview it.</p><button class="btn" id="musicNext" disabled>Let's explore →</button></div></section>
-<section class="screen" id="journey"><div class="wrap stage"><div class="topline"><span>Mission 03 · Exploration</span><span class="bar"><i style="width:49%"></i></span><span>03 / 06</span></div><p class="eyebrow">A universe made of memories</p><h1 class="serif">Look outside.<br><span class="gradient">Look what we found.</span></h1><p class="muted">Settle into your seat. Beyond this window are fifteen memory stars, each carrying a moment from the years and days that made this universe feel a little warmer. Some memories may make you smile, some may feel like a time capsule, and all of them are here to remind you that beautiful moments deserve to be revisited.</p><div class="cosmic-flight"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="love-globe-wrap" id="loveGlobeWrap" role="group" aria-label="Drag to rotate a globe made of romantic words"><div class="globe-orbit-accent orbit-accent-one"></div><div class="globe-orbit-accent orbit-accent-two"></div><div class="globe-satellite satellite-one">🪐</div><div class="globe-satellite satellite-two">✧</div><div class="globe-satellite satellite-three">🌙</div><div class="love-globe" id="loveGlobe"></div><span class="globe-caption">DESVINA DWISANTICA ELISYA · YOUR OWN LITTLE UNIVERSE</span><span class="globe-instruction">DRAG TO TURN THE WORLD ✦</span></div><div class="flight-ship">🛸</div><div class="flight-label">MEMORY GALAXY · 15 STARS</div></div><h2 class="serif" style="font-size:clamp(2.2rem,5vw,3.5rem)">Our little <span class="gradient">constellations.</span></h2><p class="muted">Let the memories drift around you. Every picture is a tiny star from a story worth keeping.</p><div class="memory-timeline" aria-label="Memory timeline">
+<section class="screen" id="journey"><div class="wrap stage"><div class="topline"><span>Mission 03 · Exploration</span><span class="bar"><i style="width:49%"></i></span><span>03 / 06</span></div><p class="eyebrow">A universe made of memories</p><h1 class="serif">Look outside.<br><span class="gradient">Look what we found.</span></h1><p class="muted">Settle into your seat. Beyond this window are fifteen memory stars, each carrying a moment from the years and days that made this universe feel a little warmer. Some memories may make you smile, some may feel like a time capsule, and all of them are here to remind you that beautiful moments deserve to be revisited.</p><div class="cosmic-flight"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="love-globe-wrap" id="loveGlobeWrap" role="group" aria-label="Drag to rotate a globe made of romantic words"><div class="globe-orbit-accent orbit-accent-one"></div><div class="globe-orbit-accent orbit-accent-two"></div><div class="globe-satellite satellite-one" aria-hidden="true"><svg viewBox="0 0 80 60"><ellipse cx="40" cy="31" rx="34" ry="10" fill="none" stroke="#f4d99c" stroke-width="5" transform="rotate(-18 40 31)"/><circle cx="40" cy="29" r="17" fill="#e7ad80"/><path d="M27 20 Q40 13 51 24 Q40 28 30 39Z" fill="#ffcf9f"/></svg></div><div class="globe-satellite satellite-two">✧</div><div class="globe-satellite satellite-three" aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M39 7 C19 10 12 34 25 46 C31 52 42 51 49 45 C35 45 25 34 26 23 C27 16 31 10 39 7Z" fill="#e8e4ff" stroke="#b7d9ff" stroke-width="2"/></svg></div><div class="love-globe" id="loveGlobe"></div><span class="globe-caption">DESVINA DWISANTICA ELISYA · YOUR OWN LITTLE UNIVERSE</span><span class="globe-instruction">DRAG TO TURN THE WORLD ✦</span></div><div class="flight-ship" aria-hidden="true"><svg viewBox="0 0 120 68"><path d="M12 39 Q60 3 108 39 Q88 55 60 55 Q32 55 12 39Z" fill="#dcecff" stroke="#82d8ff" stroke-width="3"/><path d="M28 40 Q60 20 92 40 Q60 50 28 40Z" fill="#8296cc"/><path d="M48 18 Q60 2 72 18" fill="#9de8ff" stroke="#82d8ff" stroke-width="2"/><circle cx="42" cy="39" r="3" fill="#8ecfff"/><circle cx="60" cy="34" r="3" fill="#8ecfff"/><circle cx="78" cy="39" r="3" fill="#8ecfff"/></svg></div><div class="flight-label">MEMORY GALAXY · 15 STARS</div></div><h2 class="serif" style="font-size:clamp(2.2rem,5vw,3.5rem)">Our little <span class="gradient">constellations.</span></h2><p class="muted">Let the memories drift around you. Every picture is a tiny star from a story worth keeping.</p><div class="memory-timeline" aria-label="Memory timeline">
  <span class="timeline-label">MEMORY TIMELINE · SAVED SEQUENCE</span>
  <div class="timeline-filters">
  <button class="timeline-filter active" data-era-filter="all" aria-pressed="true">All stars · 15</button>
@@ -237,19 +254,19 @@
     </div>
     <div class="cake-top"><span>✦</span><span>21</span><span>✦</span></div>
     <div class="cake-layer layer-top"></div><div class="cake-layer layer-bottom"></div><div class="cake-plate"></div>
-    <div class="cake-cut" id="cakeCut"></div><div class="cake-slice" id="cakeSlice">🍰</div>
+    <div class="cake-cut" id="cakeCut"></div><div class="cake-slice" id="cakeSlice" aria-label="A slice of birthday cake"><span class="slice-wedge"><i></i></span></div>
    </div>
-   <div class="slice-plate" id="slicePlate">🍽️<small>Your slice</small></div>
-   <button class="cake-knife" id="cakeKnife" type="button" aria-label="Drag the knife across the cake" hidden>🔪</button>
+   <div class="slice-plate" id="slicePlate"><span class="plate-art" aria-hidden="true"></span><small>Your slice</small></div>
+   <button class="cake-knife" id="cakeKnife" type="button" aria-label="Drag the knife across the cake" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 49 L43 18 Q49 12 54 7 Q55 25 42 39 L22 57 Q17 61 12 56Z" fill="#dcecff" stroke="#8ecfff" stroke-width="2"/><path d="M9 51 L22 58 L16 64 L4 56Z" fill="#d8a875"/><path d="M18 48 L43 23" stroke="#fff" stroke-width="2"/></svg></button>
    <p class="cake-hint" id="cakeHint">First, light all three candles one by one.</p>
   </div>
   <div class="card cake-controls">
    <div class="cake-stepper" id="cakeStepper"><span class="current">01 · LIGHT</span><span>02 · WISH</span><span>03 · BLOW</span><span>04 · CUT</span><span>05 · SHARE</span></div>
    <div id="lightPanel"><h2 class="serif" style="font-size:2.45rem">Light the candles.</h2><p class="muted">One candle at a time. Give each little flame a moment to shine.</p><p class="hint" id="lightStatus">0 of 3 candles are glowing.</p><button class="btn" id="lightNextBtn">Light candle 1 ✦</button></div>
    <div id="cakeWishPanel" hidden><h2 class="serif" style="font-size:2.35rem">Make a wish.</h2><p class="muted">Close your eyes for a moment and write one wish for your 21st orbit.</p><div class="field"><label for="cakeWishText">A wish for this new chapter</label><textarea id="cakeWishText" placeholder="May this year bring me..."></textarea></div><button class="btn" id="makeWishBtn">Keep my wish among the stars ✧</button></div>
-   <div id="blowPanel" hidden><h2 class="serif" style="font-size:2.35rem">Ready? Blow them out.</h2><p class="muted">Blow toward your microphone, or use the button. Watch the flames fade into stars.</p><p class="hint" id="micStatus">Microphone is optional; browser support varies.</p><button class="btn ghost" id="micBtn">Enable voice detection</button> <button class="btn" id="blowBtn">🌬 Blow out the candles</button></div>
+   <div id="blowPanel" hidden><h2 class="serif" style="font-size:2.35rem">Ready? Blow them out.</h2><p class="muted">Blow toward your microphone, or use the button. Watch the flames fade into stars.</p><p class="hint" id="micStatus">Microphone is optional; browser support varies.</p><button class="btn ghost" id="micBtn">Enable voice detection</button> <button class="btn" id="blowBtn">Blow out the candles</button></div>
    <div id="cutPanel" hidden><h2 class="serif" style="font-size:2.35rem">Cut the cake.</h2><p class="muted">Drag the little knife across the cake, or use the button as an alternative.</p><button class="btn ghost" id="sliceBtn">Cut the cake ↗</button></div>
-   <div id="sharePanel" hidden><h2 class="serif" style="font-size:2.35rem">A slice to share.</h2><p class="muted">Your first slice is ready. Send it to the little plate.</p><button class="btn" id="shareSliceBtn">Share a slice 🍰</button></div>
+   <div id="sharePanel" hidden><h2 class="serif" style="font-size:2.35rem">A slice to share.</h2><p class="muted">Your first slice is ready. Send it to the little plate.</p><button class="btn" id="shareSliceBtn">Share a slice</button></div>
    <p id="cakeStatus" class="hint" aria-live="polite">The cake is waiting for its first candle.</p>
   </div>
  </div>
@@ -260,13 +277,25 @@
  <div class="ending-transit" id="endingTransit">
   <p class="eyebrow">Final transmission · All portals complete</p>
   <h1 class="serif">Every little universe<br><span class="gradient">led us here.</span></h1>
-  <p class="muted">The portals are becoming lights. The memories are finding their places in one last constellation.</p>
-  <div class="ending-sky">
-   <div class="portal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <div class="ending-orbit" id="endingOrbit"></div><div class="ending-center-star">✦</div>
+  <p class="muted">Before the final portal opens, let us revisit every little light that brought us here.</p>
+  <div class="ending-memory-story" id="endingMemoryStory" hidden>
+   <div class="ending-memory-frame">
+    <span class="ending-memory-index" id="endingMemoryIndex">MEMORY 01 / 15</span>
+    <div class="ending-memory-photo-shell"><img id="endingMemoryPhoto" alt="A memory returning for the final constellation"></div>
+    <p class="ending-memory-quote" id="endingMemoryQuote"></p>
+    <div class="ending-memory-progress"><i id="endingMemoryProgress"></i></div>
+   </div>
+   <p class="ending-memory-caption">ONE BY ONE, OUR LITTLE STARS FIND THEIR WAY HOME</p>
   </div>
-  <p class="quote-line">“Some journeys end softly, but the light they leave behind stays.”</p>
-  <p class="hint">Gathering your memories…</p>
+  <div class="ending-portal-scene" id="endingPortalScene" hidden>
+   <div class="ending-sky portal-opening" id="endingSky">
+    <div class="portal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ending-orbit" id="endingOrbit"></div><div class="ending-center-star">✦</div>
+    <div class="portal-core-ring"></div>
+   </div>
+   <p class="ending-portal-title">THE LAST PORTAL IS OPEN</p>
+   <p class="quote-line">“Some journeys end softly, but the light they leave behind stays.”</p>
+  </div>
  </div>
  <div class="ending-reveal" id="endingReveal" hidden>
   <p class="eyebrow">The last letter · Unlocked after every mission</p>
@@ -281,45 +310,57 @@
    <p class="ending-final-quote" id="endingFinalQuote">“No matter how vast the universe gets, I hope you always find a reason to shine.”</p>
    <p class="muted">Happy 21st birthday. Keep shining, birthday girl. ✦</p>
   </div>
-  <div class="card letter wishlist-card" id="wishlistCard" hidden>
-   <p class="eyebrow">A message back to the captain</p><h2 class="serif" style="font-size:2.6rem">Your wishes & wishlist</h2>
-   <p class="muted">Write anything you want to remember, dream about, or receive. Your message will open in WhatsApp, ready for you to send.</p>
-   <div class="field"><label for="birthdayWish">Birthday wishes & dreams</label><textarea id="birthdayWish" placeholder="I hope this year..."></textarea></div>
-   <div class="field"><label for="wishlist">Your wishlist</label><textarea id="wishlist" placeholder="Things I would love to have or experience..."></textarea></div>
-   <div class="field"><label for="more">A note for the captain</label><textarea id="more" placeholder="A place to visit, a story, anything..."></textarea></div>
-   <button class="btn" id="whatsappBtn">Send my wishes on WhatsApp ↗</button><p class="hint">WhatsApp opens with your message. Tap Send there to deliver it.</p>
+  <div class="reading-timer" id="readingTimer" hidden aria-live="polite">
+   <div class="reading-timer-top"><span>ONE LAST MOMENT TO READ</span><strong id="readingSeconds">20</strong></div>
+   <div class="reading-timer-track"><i id="readingProgress"></i></div>
+   <small>The universe will gently close when this moment ends.</small>
   </div>
-  <p class="ending-complete" id="endingComplete" hidden>The soundtrack has faded. The universe is yours now. ✦</p>
-  <button class="btn" id="restartJourney" hidden>Begin the journey again ↻</button>
- </div>
-</div></section>
-</main><script>
+  <div class="card letter wishlist-card" id="wishlistCard" hidden>
+   <p class="eyebrow">A message back to the captain</p><h2 class="serif" style="font-size:2.6rem">Your
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const screenIds=['login','launch','music','journey','wish','cakeScreen','gifts','ending'];
 let toastTimer=null;
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
-let personalMessagePlayed=false;
+let personalMessagePlayed=false,personalMessageTimer=null;
 function animatePersonalMessage(){
  const card=$('personalMessageCard');if(!card||personalMessagePlayed)return;personalMessagePlayed=true;
  card.classList.remove('message-revealed');
+ const title=card.querySelector('h2');if(title){title.classList.remove('message-title-visible');void title.offsetWidth;title.classList.add('message-title-visible')}
+ let globalWordIndex=0;
  card.querySelectorAll('p:not(.eyebrow)').forEach(paragraph=>{
   const text=paragraph.textContent;paragraph.textContent='';
-  const pieces=text.split(/(\s+)/);let wordIndex=0;
-  pieces.forEach(piece=>{if(!piece)return;if(/^\s+$/.test(piece)){paragraph.appendChild(document.createTextNode(piece));return}
-   const span=document.createElement('span');span.className='message-word';span.textContent=piece;span.style.setProperty('--word-delay',Math.min(wordIndex*17,1600)+'ms');if(/[A-Z]/.test(piece)&&wordIndex<4)span.classList.add('word-highlight');paragraph.appendChild(span);wordIndex++;
+  const pieces=text.split(/(\s+)/);
+  pieces.forEach(piece=>{
+   if(!piece)return;
+   if(/^\s+$/.test(piece)){paragraph.appendChild(document.createTextNode(piece));return}
+   const span=document.createElement('span');span.className='message-word';span.textContent=piece;
+   span.style.setProperty('--word-delay',Math.min(globalWordIndex*34,5200)+'ms');
+   if(globalWordIndex<4)span.classList.add('word-highlight');
+   paragraph.appendChild(span);globalWordIndex++;
   });
  });
  card.classList.add('message-revealed');
 }
 function enterPersonalMessage(){
- const overlay=document.createElement('div');overlay.className='message-portal-transition';
+ const card=$('personalMessageCard');if(!card||card.dataset.entranceStarted==='true')return;
+ card.dataset.entranceStarted='true';card.classList.remove('message-revealed');
+ const overlay=document.createElement('div');overlay.className='message-portal-transition';overlay.setAttribute('aria-label','A portal is opening to reveal a birthday letter');
  const stars=document.createElement('div');stars.className='message-portal-stars';overlay.appendChild(stars);
- const core=document.createElement('div');core.className='portal-message-core';core.textContent='A little universe, just for you.';overlay.appendChild(core);
+ const rings=document.createElement('div');rings.className='message-portal-rings';overlay.appendChild(rings);
+ const core=document.createElement('div');core.className='portal-message-core';core.innerHTML='<span>A little universe</span><small>just for you</small>';overlay.appendChild(core);
  document.body.appendChild(overlay);
- setTimeout(()=>{overlay.remove();animatePersonalMessage();$('personalMessageCard').scrollIntoView({behavior:'smooth',block:'center'})},1680);
+ personalMessageTimer=setTimeout(()=>{
+  overlay.remove();
+  card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  requestAnimationFrame(()=>animatePersonalMessage());
+ },3100);
 }
-function show(id){screenIds.forEach(key=>{const el=$(key);if(el)el.classList.toggle('active',key===id)});window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(id==='wish'&&!personalMessagePlayed){$('personalMessageCard').classList.remove('message-revealed');enterPersonalMessage()}}
+function show(id){
+ screenIds.forEach(key=>{const el=$(key);if(el)el.classList.toggle('active',key===id)});
+ window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ if(id==='wish'&&!personalMessagePlayed)enterPersonalMessage();
+}
 $('loginBtn').addEventListener('click',()=>{if($('guest').value.trim().toUpperCase()==='DESVINA DWISANTICA ELISYA'&&$('code').value.trim().toUpperCase()==='NGANJUK 9 DESEMBER 2005'){show('launch')}else{$('error').textContent='The coordinates do not match. Please check the instructions and try again.'}});
 ['guest','code'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()}));
 $('launchBtn').addEventListener('click',()=>show('music'));
@@ -435,21 +476,96 @@ const openedGifts=new Set();
 document.querySelectorAll('[data-gift]').forEach(button=>button.addEventListener('click',()=>{const index=Number(button.dataset.gift);if(openedGifts.has(index))return;openedGifts.add(index);button.classList.add('opened');button.innerHTML='✧<small>Opened</small>';button.disabled=true;$('giftResult').textContent=giftResponses[index];if(openedGifts.size===3){$('giftResult').textContent='All three stars have shared their wishes. Your final galaxy is ready.';$('endingBtn').disabled=false;toast('All mystery stars are open. One last portal remains. ✦')}}));
 $('endingBtn').addEventListener('click',beginEnding);
 
-/* Cinematic ending: portals converge, memories orbit, final letter unlocks, soundtrack fades and stops */
-let endingStarted=false,endingAudioFade=false,endingFinished=false;
+/* Cinematic ending: memory photos return one by one, then the final portal opens. */
+let endingStarted=false,endingAudioFade=false,endingFinished=false,finalLetterOpenedAt=0,readingCountdownInterval=null,readingCountdownTimeout=null;
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 function buildEndingOrbit(){const orbit=$('endingOrbit');orbit.innerHTML=pics.map((file,index)=>'<img src="assets/photos/'+encodeURIComponent(file)+'" alt="" loading="eager" style="--angle:'+(index*24)+'deg">').join('');orbit.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}))}
-function beginEnding(){if(endingStarted)return;endingStarted=true;show('ending');$('endingTransit').hidden=false;$('endingReveal').hidden=true;buildEndingOrbit();setTimeout(()=>{$('endingTransit').hidden=true;$('endingReveal').hidden=false;},5400)}
-function finishEnding(){player.pause();try{player.currentTime=0}catch(error){}player.volume=0;player.removeAttribute('src');player.load();$('musicDock').classList.add('finished');$('dockSub').textContent='The soundtrack has come to a gentle stop.';$('endingComplete').hidden=false;$('wishlistCard').hidden=false;$('restartJourney').hidden=false;endingFinished=true}
-function fadeOutSoundtrack(duration){if(endingAudioFade)return;endingAudioFade=true;originalVolume=player.volume;const finish=()=>finishEnding();if(!player.src||player.paused){setTimeout(finish,2400);return}const start=performance.now(),volume=player.volume;function tick(now){const progress=Math.min(1,(now-start)/duration);player.volume=Math.max(0,volume*(1-progress));if(progress<1){requestAnimationFrame(tick)}else{finish()}}requestAnimationFrame(tick)}
-$('unlockFinalLetter').addEventListener('click',()=>{if($('finalLetter').hidden){$('finalLetter').hidden=false;$('finalLetter').classList.add('unfolding');$('unlockFinalLetter').hidden=true;memoryChime();const quote=$('endingFinalQuote'),quoteText=quote.textContent;quote.textContent='';quoteText.split(/(\s+)/).forEach((piece,index)=>{if(!piece)return;if(/^\s+$/.test(piece)){quote.appendChild(document.createTextNode(piece));return}const word=document.createElement('span');word.className='message-word';word.textContent=piece;word.style.setProperty('--word-delay',Math.min(index*85,1900)+'ms');quote.appendChild(word)});$('endingFinalQuote').scrollIntoView({behavior:'smooth',block:'center'});fadeOutSoundtrack(7200)}});
+async function playEndingMemorySequence(){
+ const scene=$('endingMemoryStory'),photo=$('endingMemoryPhoto'),quote=$('endingMemoryQuote'),indexLabel=$('endingMemoryIndex'),progress=$('endingMemoryProgress');
+ scene.hidden=false;$('endingPortalScene').hidden=true;
+ for(let index=0;index<pics.length;index++){
+  photo.classList.remove('visible');
+  quote.classList.remove('visible');
+  indexLabel.textContent='MEMORY '+String(index+1).padStart(2,'0')+' / '+pics.length;
+  quote.textContent='“'+romanticQuotes[index]+'”';
+  progress.style.width=((index+1)/pics.length*100)+'%';
+  photo.src='assets/photos/'+encodeURIComponent(pics[index]);
+  photo.alt='Memory '+String(index+1)+' returning to the final constellation';
+  const loaded=photo.complete?Promise.resolve():new Promise(resolve=>{photo.addEventListener('load',resolve,{once:true});photo.addEventListener('error',resolve,{once:true})});
+  await Promise.race([loaded,wait(950)]);
+  requestAnimationFrame(()=>{photo.classList.add('visible');quote.classList.add('visible')});
+  await wait(980);
+ }
+ scene.classList.add('memories-complete');
+ await wait(700);
+ scene.hidden=true;
+ $('endingPortalScene').hidden=false;
+ buildEndingOrbit();
+ const sky=$('endingSky');sky.classList.add('portal-opening');
+ await wait(4300);
+}
+async function beginEnding(){if(endingStarted)return;endingStarted=true;show('ending');$('endingTransit').hidden=false;$('endingReveal').hidden=true;$('finalCurtain').hidden=true;await wait(1250);await playEndingMemorySequence();$('endingTransit').hidden=true;$('endingReveal').hidden=false}
+function finishEnding(){
+ if(endingFinished)return;
+ player.pause();try{player.currentTime=0}catch(error){}
+ player.volume=0;player.removeAttribute('src');player.load();
+ $('musicDock').classList.add('finished');$('dockSub').textContent='The soundtrack has come to a gentle stop.';
+ endingFinished=true;
+}
+function fadeOutSoundtrack(duration){
+ if(endingAudioFade)return;endingAudioFade=true;originalVolume=player.volume;
+ const finish=()=>finishEnding();
+ if(!player.src||player.paused){setTimeout(finish,1800);return}
+ const start=performance.now(),volume=player.volume;
+ function tick(now){const progress=Math.min(1,(now-start)/duration);player.volume=Math.max(0,volume*(1-progress));if(progress<1)requestAnimationFrame(tick);else finish()}
+ requestAnimationFrame(tick);
+}
+function closeUniversePage(){
+ $('endingReveal').hidden=true;
+ $('endingTransit').hidden=true;
+ $('finalCurtain').hidden=false;
+ $('finalCurtain').classList.remove('curtain-closing');void $('finalCurtain').offsetWidth;$('finalCurtain').classList.add('curtain-closing');
+ $('readingTimer').hidden=true;
+}
+function startReadingCountdown(){
+ if(readingCountdownInterval||readingCountdownTimeout)return;
+ const total=20,endsAt=Date.now()+total*1000,timer=$('readingTimer'),seconds=$('readingSeconds'),progress=$('readingProgress');
+ timer.hidden=false;
+ const update=()=>{const remaining=Math.max(0,Math.ceil((endsAt-Date.now())/1000));seconds.textContent=String(remaining);progress.style.width=((remaining/total)*100)+'%';if(remaining<=0){clearInterval(readingCountdownInterval);readingCountdownInterval=null;clearTimeout(readingCountdownTimeout);readingCountdownTimeout=null;closeUniversePage()}};
+ update();readingCountdownInterval=setInterval(update,200);readingCountdownTimeout=setTimeout(()=>{if(readingCountdownInterval){clearInterval(readingCountdownInterval);readingCountdownInterval=null}readingCountdownTimeout=null;closeUniversePage()},total*1000+100);
+}
+$('unlockFinalLetter').addEventListener('click',()=>{
+ if(!$('finalLetter').hidden)return;
+ finalLetterOpenedAt=Date.now();
+ $('finalLetter').hidden=false;$('finalLetter').classList.add('unfolding');$('unlockFinalLetter').hidden=true;
+ memoryChime();
+ const quote=$('endingFinalQuote'),quoteText=quote.textContent;quote.textContent='';
+ quoteText.split(/(\s+)/).forEach((piece,index)=>{if(!piece)return;if(/^\s+$/.test(piece)){quote.appendChild(document.createTextNode(piece));return}const word=document.createElement('span');word.className='message-word';word.textContent=piece;word.style.setProperty('--word-delay',Math.min(index*85,1900)+'ms');quote.appendChild(word)});
+ $('endingFinalQuote').scrollIntoView({behavior:'smooth',block:'center'});
+ fadeOutSoundtrack(7200);
+ startReadingCountdown();
+});
 $('restartJourney').addEventListener('click',()=>window.location.reload());
-
+$('finalRestart').addEventListener('click',()=>window.location.reload());
+$('finalWhatsApp').addEventListener('click',()=>{
+ const message='Halo Guntur, aku sudah menyelesaikan Desvina’s Multiverse. Terima kasih untuk hadiahnya! Aku ingin memberikan tanggapan: ';
+ const url='https://wa.me/6281252577437?text='+encodeURIComponent(message);
+ window.location.href=url;
+});
 /* Keep WhatsApp handoff intact */
 $('whatsappBtn').addEventListener('click',()=>{const message=['DESVINA’S MULTIVERSE — MY WISHES ✨','','Birthday wishes & dreams:',$('birthdayWish').value.trim()||'(not filled)','','My wishlist:',$('wishlist').value.trim()||'(not filled)','','A note for the captain:',$('more').value.trim()||'(not filled)'].join('\n');const deepLink='whatsapp://send?phone=6281252577437&text='+encodeURIComponent(message);const webLink='https://wa.me/6281252577437?text='+encodeURIComponent(message);$('whatsappBtn').textContent='Opening WhatsApp…';window.location.href=deepLink;setTimeout(()=>{if(document.visibilityState==='visible'){const link=document.createElement('a');link.href=webLink;link.target='_blank';link.rel='noopener';link.click();$('whatsappBtn').textContent='Open WhatsApp ↗'}},1100)});
 
 /* Surprise rocket fly-bys and clickable meteors */
 function launchMeteor(){const root=$('cosmicEffects'),meteor=document.createElement('button');meteor.type='button';meteor.className='meteor-flyby';meteor.textContent='☄';meteor.setAttribute('aria-label','Click to burst this meteor');meteor.style.top=(12+Math.random()*60)+'vh';root.appendChild(meteor);requestAnimationFrame(()=>meteor.classList.add('moving'));meteor.addEventListener('click',()=>{const rect=meteor.getBoundingClientRect();burstAt(rect.left+rect.width/2,rect.top+rect.height/2,'gold');meteor.remove();toast('Meteor shower! Make a wish. ✨')},{once:true});setTimeout(()=>meteor.remove(),5400)}
-function launchAlien(){const root=$('cosmicEffects'),alien=document.createElement('button');alien.type='button';alien.className='alien-rocket';alien.innerHTML='<span>👽</span><span>🚀</span>';alien.setAttribute('aria-label','Click the alien rocket for a surprise');alien.style.top=(16+Math.random()*62)+'vh';root.appendChild(alien);alien.addEventListener('click',()=>{const rect=alien.getBoundingClientRect();burstAt(rect.left+rect.width/2,rect.top+rect.height/2,'blue');alien.remove();toast('An alien sent you a little cosmic hello! 👽')},{once:true});setTimeout(()=>alien.remove(),8500)}
+function launchAlien(){const root=$('cosmicEffects'),alien=document.createElement('button');alien.type='button';alien.className='alien-rocket';alien.innerHTML='<svg class="alien-rocket-art" viewBox="0 0 150 80" aria-hidden="true"><g transform="translate(7 4)"><path d="M33 6 C10 6 5 27 12 46 C17 61 28 67 39 62 C50 57 56 40 53 23 C51 12 44 6 33 6Z" fill="#9fe8d4" stroke="#e0fff4" stroke-width="2.5"/><ellipse cx="24" cy="31" rx="7" ry="10" fill="#172b55"/><ellipse cx="42" cy="31" rx="7" ry="10" fill="#172b55"/><circle cx="26" cy="28" r="2.4" fill="#fff"/><circle cx="44" cy="28" r="2.4" fill="#fff"/><path d="M27 48 Q34 53 42 47" fill="none" stroke="#28796e" stroke-width="2.5" stroke-linecap="round"/><path d="M31 4 L35 -2 M48 10 L55 4" stroke="#bdeee1" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(61 13) rotate(14 40 28)"><path d="M11 33 Q40 -5 73 23 L56 51Z" fill="#e5f2ff" stroke="#8edcff" stroke-width="2.5"/><path d="M56 51 L74 59 L73 23Z" fill="#91b8e9"/><path d="M11 33 L1 45 L25 48Z" fill="#ffcf9b"/><circle cx="47" cy="25" r="7" fill="#78d7ed" stroke="#fff" stroke-width="2"/><path d="M14 38 Q5 58 21 69 Q23 54 34 46Z" fill="#ffb18a" opacity=".9"/><path d="M18 40 Q13 52 20 58" fill="none" stroke="#ffe7a8" stroke-width="3"/></g></svg>alien.setAttribute('aria-label','Click the alien rocket for a surprise');alien.style.top=(16+Math.random()*62)+'vh';root.appendChild(alien);alien.addEventListener('click',()=>{const rect=alien.getBoundingClientRect();burstAt(rect.left+rect.width/2,rect.top+rect.height/2,'blue');alien.remove();toast('An alien sent you a little cosmic hello! 👽')},{once:true});setTimeout(()=>alien.remove(),8500)}
+$('summonMeteor').addEventListener('click',launchMeteor);
+function scheduleMeteor(){setTimeout(()=>{if(!document.hidden)launchMeteor();scheduleMeteor()},18000+Math.random()*15000)}
+function scheduleAlien(){setTimeout(()=>{if(!document.hidden)launchAlien();scheduleAlien()},26000+Math.random()*21000)}
+scheduleMeteor();scheduleAlien();
+
+/* Ambient stars */
+const canvas=$('stars'),ctx=canvas&&canvas.getContext('2d');let stars=[];function resizeStars(){if(!canvas||!ctx)return;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.25,a:Math.random()*.6+.2,v:Math.random()*.2+.04}))}function drawStars(){if(!ctx)return;ctx.clearRect(0,0,innerWidth,innerHeight);for(const star of stars){ctx.globalAlpha=star.a;ctx.fillStyle='#e6f5ff';ctx.beginPath();ctx.arc(star.x,star.y,star.r,0,Math.PI*2);ctx.fill();star.y+=star.v;if(star.y>innerHeight){star.y=0;star.x=Math.random()*innerWidth}}ctx.globalAlpha=1;requestAnimationFrame(drawStars)}window.addEventListener('resize',resizeStars);resizeStars();drawStars();
+})();pan>';alien.setAttribute('aria-label','Click the alien rocket for a surprise');alien.style.top=(16+Math.random()*62)+'vh';root.appendChild(alien);alien.addEventListener('click',()=>{const rect=alien.getBoundingClientRect();burstAt(rect.left+rect.width/2,rect.top+rect.height/2,'blue');alien.remove();toast('An alien sent you a little cosmic hello! 👽')},{once:true});setTimeout(()=>alien.remove(),8500)}
 $('summonMeteor').addEventListener('click',launchMeteor);
 function scheduleMeteor(){setTimeout(()=>{if(!document.hidden)launchMeteor();scheduleMeteor()},18000+Math.random()*15000)}
 function scheduleAlien(){setTimeout(()=>{if(!document.hidden)launchAlien();scheduleAlien()},26000+Math.random()*21000)}
