@@ -24,6 +24,20 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Validate inline JavaScript and unique HTML IDs
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+          if (scripts.length !== 1) throw new Error('Expected exactly one inline application script.');
+          fs.writeFileSync('/tmp/desvina-inline.js', scripts[0][1]);
+          const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
+          console.log('HTML IDs are unique; inline JavaScript extracted.');
+          NODE
+          node --check /tmp/desvina-inline.js
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
