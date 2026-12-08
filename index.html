@@ -269,7 +269,51 @@
 .slice-wedge:before{content:"";position:absolute;left:0;top:0;width:100%;height:9px;background:#fff0d8;border-radius:50%}.slice-wedge i{position:absolute;left:13px;top:15px;width:5px;height:5px;border-radius:50%;background:#a7ddff;box-shadow:12px 3px #ffd6a5}
 .plate-art{display:block;width:66px;height:28px;margin:auto;border-radius:50%;border:3px solid #d5eaff;background:radial-gradient(ellipse,#7e9cc8 0 40%,#dcecff 43% 50%,#a3c2e7 54%);box-shadow:0 5px 12px #02081766}
 .slice-plate{font-size:0}.slice-plate small{font-size:.62rem}.alien-rocket{width:150px;height:86px;padding:4px;display:grid;place-items:center}.alien-rocket-art{width:100%;height:100%;filter:drop-shadow(0 0 10px #a2dcff)}
-.vector-flight-ship svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 18px #8bd8ff)}</style></head><body><canvas id="stars"></canvas><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="cosmic-effects" id="cosmicEffects"></div><div class="cosmic-tools" id="cosmicTools"><button class="cosmic-tool" id="summonMeteor" aria-label="Summon a clickable meteor" title="Summon a meteor"><svg viewBox="0 0 48 48"><path d="M10 38 L28 20 M4 33 L16 34 M14 44 L19 30" fill="none" stroke="#ffe5ab" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="19" r="7" fill="#bcecff" stroke="#fff" stroke-width="2"/></svg></button></div><div class="music-dock" id="musicDock"><div class="dock-meta"><span class="dock-note">♫ NOW PLAYING</span><strong id="dockTitle">Choose your soundtrack</strong><small id="dockSub">Your music will follow every portal</small></div><audio id="audio" controls preload="metadata" loop></audio></div><div class="photo-modal" id="photoModal" aria-hidden="true"><button class="modal-close" id="modalClose" aria-label="Close photo">×</button><div class="modal-frame"><img id="modalPhoto" alt="A memory worth keeping"><div class="modal-caption"><span class="eyebrow">A little piece of forever</span><p id="modalQuote"></p><small id="modalCounter"></small><button class="btn ghost secret-toggle" id="secretToggle" aria-expanded="false">Reveal a hidden message ✧</button><p class="secret-message" id="secretMessage" hidden></p><p class="sound-note" id="memorySoundNote">A soft constellation chime is playing.</p></div></div></div><main>
+.vector-flight-ship svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 18px #8bd8ff)}
+/* Final memory photos: retain every original pixel, regardless of portrait/landscape ratio. */
+.ending-memory-photo-shell{
+  width:min(100%,640px)!important;
+  height:min(64vh,620px)!important;
+  min-height:260px;
+  aspect-ratio:auto;
+  box-sizing:border-box;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:12px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%,#203a66 0%,#0a1733 70%) padding-box,
+    conic-gradient(from 20deg,#8bd8ff,#f8d99c,#f2a8d0,#b8a8ff,#8bd8ff) border-box!important;
+}
+.ending-memory-photo-shell img,
+.ending-memory-photo-shell img.visible{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  flex:0 1 auto;
+  border-radius:10px;
+}
+@media(max-width:720px){
+  .ending-memory-photo-shell{
+    width:min(100%,520px)!important;
+    height:min(58svh,520px)!important;
+    min-height:230px;
+    padding:8px;
+  }
+  .ending-memory-photo-shell img,
+  .ending-memory-photo-shell img.visible{
+    max-width:100%!important;
+    max-height:100%!important;
+    width:auto!important;
+    height:auto!important;
+  }
+}
+</style></head><body><canvas id="stars"></canvas><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="cosmic-effects" id="cosmicEffects"></div><div class="cosmic-tools" id="cosmicTools"><button class="cosmic-tool" id="summonMeteor" aria-label="Summon a clickable meteor" title="Summon a meteor"><svg viewBox="0 0 48 48"><path d="M10 38 L28 20 M4 33 L16 34 M14 44 L19 30" fill="none" stroke="#ffe5ab" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="19" r="7" fill="#bcecff" stroke="#fff" stroke-width="2"/></svg></button></div><div class="music-dock" id="musicDock"><div class="dock-meta"><span class="dock-note">♫ NOW PLAYING</span><strong id="dockTitle">Choose your soundtrack</strong><small id="dockSub">Your music will follow every portal</small></div><audio id="audio" controls preload="metadata" loop></audio></div><div class="photo-modal" id="photoModal" aria-hidden="true"><button class="modal-close" id="modalClose" aria-label="Close photo">×</button><div class="modal-frame"><img id="modalPhoto" alt="A memory worth keeping"><div class="modal-caption"><span class="eyebrow">A little piece of forever</span><p id="modalQuote"></p><small id="modalCounter"></small><button class="btn ghost secret-toggle" id="secretToggle" aria-expanded="false">Reveal a hidden message ✧</button><p class="secret-message" id="secretMessage" hidden></p><p class="sound-note" id="memorySoundNote">A soft constellation chime is playing.</p></div></div></div><main>
 <section class="screen active" id="login"><div class="wrap grid"><div><p class="eyebrow">A private transmission · Birthday edition 21</p><h1 class="serif">Welcome to<br><span class="gradient">your multiverse.</span></h1><p class="muted">A little universe is waiting beyond this portal. Only one person has the coordinates.</p><div class="orbital"><div class="planet"></div><div class="ship vector-ship" aria-hidden="true"><svg viewBox="0 0 120 68"><path d="M12 39 Q60 3 108 39 Q88 55 60 55 Q32 55 12 39Z" fill="#dcecff" stroke="#82d8ff" stroke-width="3"/><path d="M28 40 Q60 20 92 40 Q60 50 28 40Z" fill="#8296cc"/><path d="M48 18 Q60 2 72 18" fill="#9de8ff" stroke="#82d8ff" stroke-width="2"/><circle cx="42" cy="39" r="3" fill="#8ecfff"/><circle cx="60" cy="34" r="3" fill="#8ecfff"/><circle cx="78" cy="39" r="3" fill="#8ecfff"/></svg></div><div class="alien vector-alien" aria-hidden="true"><svg viewBox="0 0 80 90"><path d="M40 8 C17 8 9 29 13 48 C16 69 29 79 40 79 C51 79 64 69 67 48 C71 29 63 8 40 8Z" fill="#a7e9d3" stroke="#d7fff0" stroke-width="3"/><ellipse cx="27" cy="42" rx="10" ry="14" fill="#172c55"/><ellipse cx="53" cy="42" rx="10" ry="14" fill="#172c55"/><circle cx="30" cy="37" r="3" fill="#dffcff"/><circle cx="56" cy="37" r="3" fill="#dffcff"/><path d="M31 60 Q40 67 49 60" fill="none" stroke="#267a70" stroke-width="3" stroke-linecap="round"/></svg></div></div></div><div class="card login"><p class="eyebrow">Identity verification</p><h2 class="serif" style="font-size:2.7rem">Hello, birthday girl.</h2><p class="muted">Two coordinates will unlock this journey. Read each instruction carefully, then enter your details using capital letters.</p><div class="field"><label for="guest">Full name</label><input id="guest" placeholder="TYPE YOUR FULL NAME IN CAPITAL LETTERS" autocomplete="off"></div><div class="field"><label for="code">Access code</label><input id="code" placeholder="TYPE YOUR BIRTHPLACE AND DATE OF BIRTH" autocomplete="off"></div><p class="hint">First field: enter your complete name in CAPITAL LETTERS.<br>Second field: enter your birthplace followed by your date of birth, all in CAPITAL LETTERS, with spaces only and no commas.</p><p id="error" class="hint" style="color:#ffaad0;min-height:24px"></p><button class="btn" id="loginBtn">Unlock the portal ✦</button><p class="hint">Made for one extraordinary human.</p></div></div></section>
 <section class="screen" id="launch"><div class="wrap stage"><div class="topline"><span>Mission 01 · Departure</span><span class="bar"><i style="width:16%"></i></span><span>01 / 06</span></div><p class="eyebrow">Transmission received</p><h1 class="serif">The universe called.<br><span class="gradient">It is your day.</span></h1><div class="shipbig vector-ship"><svg viewBox="0 0 160 92"><ellipse cx="80" cy="55" rx="70" ry="24" fill="#dbeaff" stroke="#8edbff" stroke-width="4"/><path d="M25 53 Q80 14 135 53 Q80 72 25 53Z" fill="#8299ca"/><path d="M55 30 Q80 -4 105 30Z" fill="#b9efff" stroke="#8edbff" stroke-width="3"/><circle cx="52" cy="52" r="5" fill="#ffe3a5"/><circle cx="80" cy="43" r="5" fill="#ffe3a5"/><circle cx="108" cy="52" r="5" fill="#ffe3a5"/></svg></div><p class="muted">Tonight, the stars have rearranged themselves for one reason: to guide you through a collection of moments, wishes, and little pieces of a story that deserves to be celebrated. This is not a race. Take your time, look around, and let every constellation tell you something.</p><button class="btn" id="launchBtn">Prepare for take-off →</button></div></section>
 <section class="screen" id="music"><div class="wrap stage"><div class="topline"><span>Mission 02 · Soundtrack</span><span class="bar"><i style="width:32%"></i></span><span>02 / 06</span></div><p class="eyebrow">Choose your cosmic soundtrack</p><h1 class="serif">Every journey needs a <span class="gradient">song.</span></h1><p class="muted">Pick one song to accompany your trip.</p><div class="songlist"><button class="song" data-song="0">♫ <b>Ingatlah Hari Ini</b><small>Project Pop</small></button><button class="song" data-song="1">✧ <b>XXL</b><small>LANY</small></button><button class="song" data-song="2">☾ <b>Closer</b><small>The Chainsmokers ft. Halsey</small></button></div><p class="hint" id="songStatus">Choose a song to preview it.</p><button class="btn" id="musicNext" disabled>Let's explore →</button></div></section>
@@ -569,8 +613,10 @@ $('unlockFinalLetter').addEventListener('click',()=>{
 });
 $('finalRestart').addEventListener('click',()=>window.location.reload());
 $('finalWhatsApp').addEventListener('click',()=>{
+ const whatsappNumber='6281252577437';
  const message='Halo Guntur, aku sudah menyelesaikan Desvina’s Multiverse. Terima kasih untuk hadiahnya! Aku ingin memberikan tanggapan: ';
- window.location.href='https://wa.me/6281252577437?text='+encodeURIComponent(message);
+ const whatsappUrl='https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(message);
+ window.location.assign(whatsappUrl);
 });
 /* Surprise rocket fly-bys and clickable meteors */
 function launchMeteor(){const root=$('cosmicEffects'),meteor=document.createElement('button');meteor.type='button';meteor.className='meteor-flyby';meteor.innerHTML='<svg viewBox="0 0 48 48"><path d="M10 38 L28 20 M4 33 L16 34 M14 44 L19 30" fill="none" stroke="#ffe5ab" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="19" r="7" fill="#bcecff" stroke="#fff" stroke-width="2"/></svg>';meteor.setAttribute('aria-label','Click to burst this meteor');meteor.style.top=(12+Math.random()*60)+'vh';root.appendChild(meteor);requestAnimationFrame(()=>meteor.classList.add('moving'));meteor.addEventListener('click',()=>{const rect=meteor.getBoundingClientRect();burstAt(rect.left+rect.width/2,rect.top+rect.height/2,'gold');meteor.remove();toast('Meteor shower! Make a wish.')},{once:true});setTimeout(()=>meteor.remove(),5400)}
